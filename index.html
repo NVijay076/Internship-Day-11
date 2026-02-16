@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wellbeing — Small App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div class="header-top">
+          <div></div>
+          <h1>Wellbeing</h1>
+          <button id="themeToggle" class="theme-toggle" title="Toggle dark/light mode">
+            <span class="theme-icon">🌙</span>
+          </button>
+        </div>
+        <p class="subtitle">Quick mood & activity tracker — create, edit, delete entries.</p>
+      </header>
+
+      <section class="panel form-panel">
+        <form id="entryForm">
+          <input type="hidden" id="entryId" />
+          <div class="row">
+            <label>Date</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="row">
+            <label>Mood</label>
+            <select id="mood" required>
+              <option value="">— select —</option>
+              <option>Happy</option>
+              <option>Calm</option>
+              <option>Stressed</option>
+              <option>Sad</option>
+              <option>Productive</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>Activity</label>
+            <input id="activity" placeholder="e.g., Jogging, Meditation" />
+          </div>
+          <div class="row">
+            <label>Note</label>
+            <textarea id="note" rows="2" placeholder="Short note..."></textarea>
+          </div>
+          <div class="actions">
+            <button type="submit" id="saveBtn">Save</button>
+            <button type="button" id="clearBtn" class="muted">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <h2>Your entries</h2>
+        <div id="entries" class="entries"></div>
+        <div id="empty" class="empty">No entries yet — add your first wellbeing note.</div>
+      </section>
+
+      <footer class="app-footer"></footer>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/theme.js"></script>
+  </body>
+</html>
